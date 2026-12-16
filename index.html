@@ -7,10 +7,10 @@
 <meta name="description" content="DevOps Engineer with ~1 year of production experience. AWS, Docker, CI/CD, Prometheus, Terraform, GCP. Open to DevOps, Cloud, and SRE roles in Pune, Bangalore, Hyderabad.">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Clash+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#04050a;--bg2:#080b12;--panel:rgba(10,14,25,0.9);--border:rgba(0,210,255,0.12);--border2:rgba(0,210,255,0.28);--cyan:#00d2ff;--cyan2:#00ff9d;--amber:#ffb703;--purple:#a855f7;--text:#e8eaf6;--muted:rgba(232,234,246,0.48);--mono:'IBM Plex Mono',monospace;--display:'Clash Display','IBM Plex Mono',monospace}
+:root{--bg:#04050a;--bg2:#080b12;--panel:rgba(10,14,25,0.9);--border:rgba(0,210,255,0.12);--border2:rgba(0,210,255,0.28);--cyan:#00d2ff;--cyan2:#00ff9d;--amber:#ffb703;--purple:#a855f7;--text:#e8eaf6;--muted:rgba(232,234,246,0.74);--mono:'IBM Plex Mono',monospace;--display:'Clash Display','IBM Plex Mono',monospace}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--mono);overflow-x:hidden;cursor:none;min-height:100vh}
+body{background:var(--bg);color:var(--text);font-family:var(--mono);overflow-x:hidden;min-height:100vh}
 #bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.55}
 .grid-overlay{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(0,210,255,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,210,255,0.035) 1px,transparent 1px);background-size:48px 48px;animation:gridDrift 24s linear infinite}
 @keyframes gridDrift{0%{background-position:0 0}100%{background-position:48px 48px}}
@@ -169,6 +169,26 @@ footer{border-top:1px solid var(--border);padding:1.5rem 3rem;display:flex;align
   #status{padding:3rem 1.5rem}
   footer{padding:1.5rem;flex-direction:column;gap:.5rem;text-align:center}
 }
+
+/* readability + usability overrides */
+#cur,#cur-ring,#page-loader{display:none!important}
+nav{animation-delay:.1s!important}
+.sys-path{animation-delay:.1s!important}
+.hero-name .glow{animation-delay:.15s!important}
+.hero-name .stroke{animation-delay:.3s!important}
+.hero-role{animation-delay:.4s!important}
+.hero-desc{animation-delay:.5s!important}
+.hero-metrics{animation-delay:.6s!important}
+.hero-btns{animation-delay:.7s!important}
+.hero-right{animation-delay:.3s!important}
+.hero-desc{font-size:15.5px}
+.nav-links a,.nav-status,.nav-resume,.nav-id{font-size:12px}
+.metric-label,.sk-label,.sk-pct,.si-name,.si-sub,.exp-tag,.exp-date,.exp-loc,.exp-subtitle,.proj-id,.proj-type,.proj-status,.sec-comment,.sec-num{font-size:12px}
+.chip,.etag{font-size:11.5px;padding:4px 9px}
+.exp-summary,.proj-desc{font-size:14.5px}
+.exp-list li{font-size:14px}
+.btn,.c-link,.proj-link{font-size:12px}
+.t-body{font-size:13px}
 </style>
 </head>
 <body>
@@ -206,14 +226,13 @@ footer{border-top:1px solid var(--border);padding:1.5rem 3rem;display:flex;align
       I provision, deploy, and keep cloud infrastructure running.
       <em>~1 year of production experience</em> at Team Pumpkin —
       managing <em>AWS ECS, Docker, CI/CD pipelines, Prometheus observability</em>
-      for <em>10+ live applications</em>. Also deployed
-      <em>production applications on GCP</em> (Cloud Run, Artifact Registry)
-      as freelance engagements. Real deployments. Real incidents. Real on-call.
+      for <em>10+ live applications</em>. I also take on
+      <em>freelance cloud projects</em> alongside my full-time role. Real deployments. Real incidents.
       Open to <em>DevOps, Cloud, and SRE roles</em> across India.
     </p>
     <div class="hero-metrics">
       <div class="metric"><div class="metric-val" id="cnt-apps">0</div><div class="metric-label">Production apps</div></div>
-      <div class="metric"><div class="metric-val green" id="cnt-uptime">0%</div><div class="metric-label">Uptime maintained</div></div>
+      <div class="metric"><div class="metric-val green" id="cnt-uptime">0%</div><div class="metric-label">AWS cost cut (client)</div></div>
       <div class="metric"><div class="metric-val" id="cnt-aws">0</div><div class="metric-label">Cloud services daily</div></div>
     </div>
     <div class="hero-btns">
@@ -224,7 +243,7 @@ footer{border-top:1px solid var(--border);padding:1.5rem 3rem;display:flex;align
   </div>
   <div class="hero-right">
     <div class="terminal-window">
-      <div class="t-bar"><div class="t-dot r"></div><div class="t-dot y"></div><div class="t-dot g"></div><span class="t-title">pooja@prod-infra-01:~$</span><span class="t-badge">LIVE</span></div>
+      <div class="t-bar"><div class="t-dot r"></div><div class="t-dot y"></div><div class="t-dot g"></div><span class="t-title">pooja@prod-infra-01:~$</span><span class="t-badge">DEMO</span></div>
       <div class="t-body" id="terminal-body"></div>
     </div>
   </div>
@@ -233,12 +252,12 @@ footer{border-top:1px solid var(--border);padding:1.5rem 3rem;display:flex;align
 <div id="status">
   <div style="font-size:9px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:1.5rem">// infrastructure.status &#8212; current operational snapshot</div>
   <div class="status-grid">
-    <div class="status-item reveal"><div class="si-name">PRODUCTION UPTIME</div><div class="si-val">99.9%</div><div class="si-sub">10+ apps &middot; Jun 2025 &ndash; present</div><div class="si-bar"><div class="si-fill c" style="--w:.999"></div></div></div>
-    <div class="status-item reveal"><div class="si-name">AWS SERVICES</div><div class="si-val">12+</div><div class="si-sub">ECS &middot; Lambda &middot; CloudFront &middot; EventBridge</div><div class="si-bar"><div class="si-fill g" style="--w:.88"></div></div></div>
-    <div class="status-item reveal"><div class="si-name">CI/CD PIPELINES</div><div class="si-val">Active</div><div class="si-sub">Jenkins &middot; GitHub Actions &middot; ECS deploy</div><div class="si-bar"><div class="si-fill p" style="--w:.9"></div></div></div>
-    <div class="status-item reveal"><div class="si-name">OBSERVABILITY</div><div class="si-val">Online</div><div class="si-sub">Prometheus &middot; Grafana &middot; Alertmanager</div><div class="si-bar"><div class="si-fill a" style="--w:.95"></div></div></div>
-    <div class="status-item reveal"><div class="si-name">MULTI-CLOUD</div><div class="si-val">AWS + GCP</div><div class="si-sub">Cloud Run &middot; Artifact Registry &middot; Terraform</div><div class="si-bar"><div class="si-fill c" style="--w:.65"></div></div></div>
-    <div class="status-item reveal"><div class="si-name">KUBERNETES</div><div class="si-val">Learning</div><div class="si-sub">EKS &middot; actively on roadmap</div><div class="si-bar"><div class="si-fill g" style="--w:.22"></div></div></div>
+    <div class="status-item reveal"><div class="si-name">AWS COST CUT</div><div class="si-val">~68%</div><div class="si-sub">client env &middot; rightsizing + cleanup</div></div>
+    <div class="status-item reveal"><div class="si-name">AWS SERVICES</div><div class="si-val">12+</div><div class="si-sub">ECS &middot; Lambda &middot; CloudFront &middot; EventBridge</div></div>
+    <div class="status-item reveal"><div class="si-name">CI/CD PIPELINES</div><div class="si-val">Active</div><div class="si-sub">Jenkins &middot; GitHub Actions &middot; ECS deploy</div></div>
+    <div class="status-item reveal"><div class="si-name">OBSERVABILITY</div><div class="si-val">Online</div><div class="si-sub">Prometheus &middot; Grafana &middot; Alertmanager</div></div>
+    <div class="status-item reveal"><div class="si-name">MULTI-CLOUD</div><div class="si-val">AWS + GCP</div><div class="si-sub">Cloud Run &middot; Artifact Registry &middot; Terraform</div></div>
+    <div class="status-item reveal"><div class="si-name">KUBERNETES</div><div class="si-val">Learning</div><div class="si-sub">EKS &middot; actively on roadmap</div></div>
   </div>
 </div>
 
@@ -250,39 +269,33 @@ footer{border-top:1px solid var(--border);padding:1.5rem 3rem;display:flex;align
   <div class="skills-matrix">
     <div class="skill-block reveal" style="--w:.93">
       <div class="sk-label">Cloud Platform — AWS</div><div class="sk-name">Amazon Web Services</div>
-      <div class="sk-bar-wrap"><div class="sk-bar"></div></div>
       <div class="sk-pct">12+ services &middot; daily production use</div>
-      <div class="sk-chips"><span class="chip">ECS</span><span class="chip">ECR</span><span class="chip">VPC</span><span class="chip">ALB</span><span class="chip">ACM</span><span class="chip">Route53</span><span class="chip">CloudWatch</span><span class="chip">IAM</span><span class="chip">Lambda</span><span class="chip">CloudFront</span><span class="chip">MediaConvert</span><span class="chip">EventBridge</span></div>
+      <div class="sk-chips"><span class="chip">ECS</span><span class="chip">ECR</span><span class="chip">VPC</span><span class="chip">ALB</span><span class="chip">ACM</span><span class="chip">Route53</span><span class="chip">CloudWatch</span><span class="chip">IAM</span><span class="chip">Lambda</span><span class="chip">CloudFront</span><span class="chip">MediaConvert</span><span class="chip">EventBridge</span><span class="chip">SES</span></div>
     </div>
     <div class="skill-block reveal" style="--w:.72">
       <div class="sk-label">Cloud Platform — GCP</div><div class="sk-name">Google Cloud Platform</div>
-      <div class="sk-bar-wrap"><div class="sk-bar"></div></div>
-      <div class="sk-pct">Production freelance deployments</div>
+      <div class="sk-pct">Production deployments</div>
       <div class="sk-chips"><span class="chip">Cloud Run</span><span class="chip">Artifact Registry</span><span class="chip">VPC</span><span class="chip">IAM</span><span class="chip">Cloud Storage</span><span class="chip">Cloud Build</span></div>
     </div>
     <div class="skill-block reveal" style="--w:.9">
       <div class="sk-label">Containers &amp; Deployment</div><div class="sk-name">Docker &amp; Compose</div>
-      <div class="sk-bar-wrap"><div class="sk-bar"></div></div>
       <div class="sk-pct">Multi-service stacks &middot; production deploys</div>
       <div class="sk-chips"><span class="chip">Docker</span><span class="chip">Dockerfile</span><span class="chip">Docker Compose</span><span class="chip">Docker Hub</span><span class="chip">ECS Fargate</span><span class="chip">cAdvisor</span></div>
     </div>
     <div class="skill-block reveal" style="--w:.88">
       <div class="sk-label">CI/CD &amp; Release</div><div class="sk-name">Pipelines &amp; Automation</div>
-      <div class="sk-bar-wrap"><div class="sk-bar"></div></div>
       <div class="sk-pct">Automated build &middot; test &middot; deploy &middot; verify</div>
       <div class="sk-chips"><span class="chip">Jenkins</span><span class="chip">GitHub Actions</span><span class="chip">Webhooks</span><span class="chip">Docker Hub</span><span class="chip">Git</span></div>
     </div>
     <div class="skill-block reveal" style="--w:.88">
       <div class="sk-label">Monitoring &amp; Observability</div><div class="sk-name">Metrics &amp; Alerting</div>
-      <div class="sk-bar-wrap"><div class="sk-bar"></div></div>
       <div class="sk-pct">Scrape config &middot; alerting rules &middot; dashboards</div>
       <div class="sk-chips"><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">Alertmanager</span><span class="chip">Node Exporter</span><span class="chip">Blackbox Exporter</span><span class="chip">cAdvisor</span></div>
     </div>
     <div class="skill-block reveal" style="--w:.75">
       <div class="sk-label">IaC, Scripting &amp; Data</div><div class="sk-name">Terraform &amp; Automation</div>
-      <div class="sk-bar-wrap"><div class="sk-bar"></div></div>
       <div class="sk-pct">IaC &middot; Python/Lambda &middot; Bash automation</div>
-      <div class="sk-chips"><span class="chip">Terraform</span><span class="chip">Python</span><span class="chip">AWS Lambda</span><span class="chip">Bash</span><span class="chip">MongoDB</span><span class="chip">MySQL</span><span class="chip">PostgreSQL</span></div>
+      <div class="sk-chips"><span class="chip">Terraform</span><span class="chip">CloudFormation</span><span class="chip">Python</span><span class="chip">AWS Lambda</span><span class="chip">Bash</span><span class="chip">MongoDB</span><span class="chip">MySQL</span><span class="chip">PostgreSQL</span></div>
     </div>
   </div>
 </section>
@@ -300,48 +313,30 @@ footer{border-top:1px solid var(--border);padding:1.5rem 3rem;display:flex;align
         <div class="exp-tag">Full-Time &middot; Current</div>
         <div class="exp-date">JUN 2025 &mdash; PRESENT</div>
         <div class="exp-co">Team Pumpkin</div>
-        <div class="exp-loc">Mumbai &middot; Remote from Pune</div>
+        <div class="exp-loc">Remote &middot; Bangalore, India</div>
       </div>
       <div class="exp-right">
         <div class="exp-role">DevOps Engineer</div>
         <div class="exp-subtitle">AWS &middot; DOCKER &middot; CI/CD &middot; OBSERVABILITY &middot; SECURITY</div>
-        <div class="exp-summary">~1 year managing AWS infrastructure, CI/CD pipelines, and observability for 10+ live client applications. Resolved live security incidents, delivered cost savings, and owned all DevOps operations independently for ~6 weeks during a team transition.</div>
+        <div class="exp-summary">~1 year managing AWS infrastructure, CI/CD pipelines, and observability for 10+ live client applications. Cut a client’s AWS bill by ~68% and our own by ~60%, cut deployment time from 30–45 min to 10–15 min, handled live security incidents, and owned all DevOps operations independently for ~6 weeks during a team transition.</div>
         <ul class="exp-list">
-          <li>Provision and maintain AWS infrastructure (ECS, ECR, VPC, ALB, NAT Gateway, ACM, Route53, IAM, CloudWatch) for 10+ production applications; Terraform configurations replaced manual provisioning</li>
-          <li>Build and operate CI/CD pipelines using Jenkins and GitHub Actions — automating Docker builds, ECR pushes, and ECS deployments to reduce release time and eliminate manual handoffs</li>
+          <li>Provision and maintain AWS infrastructure (ECS, ECR, VPC, ALB, NAT Gateway, ACM, Route53, IAM, CloudWatch) for 10+ production applications; infrastructure as code with Terraform and CloudFormation</li>
+          <li>Build and operate CI/CD pipelines using Jenkins and GitHub Actions — automating Docker builds, ECR pushes, and ECS deployments cutting deployment time from 30–45 minutes to 10–15 minutes (3–5 minutes for simple deployments)</li>
           <li>Deploy and maintain Prometheus, Grafana, Alertmanager, and cAdvisor with custom scrape jobs, alerting rules, and dashboards for full-stack observability</li>
-          <li>Identified and resolved multiple live security incidents — unauthorised access and misconfigured security groups — by hardening IAM policies and restricting inbound rules</li>
-          <li>Reduced AWS infrastructure costs by rightsizing EC2/ECS instances and eliminating unused resources, contributing to the organisation's cost-cutting initiative</li>
-          <li>Implement AWS Lambda functions for scheduled AMI backups via EventBridge, MediaConvert jobs, and CloudFront cache management; write Python and Bash scripts for operational automation</li>
+          <li>Resolved live security incidents across 3–4 client environments — unauthorised access, data loss and misconfigured security groups — by hardening IAM policies and restricting inbound rules. Incidents are top priority: fixed as fast as possible, typically within 24–48 hours depending on the issue</li>
+          <li>Cut a client’s monthly AWS bill by ~68% (₹2.5 lakh to ₹80K) and Team Pumpkin’s own by ~60% (₹90K to ₹30–35K) through rightsizing and removing unused resources</li>
+          <li>Implement AWS Lambda functions for scheduled AMI backups via EventBridge, MediaConvert jobs, and CloudFront cache management; write Python and Bash scripts for operational automation; use Amazon SES for email delivery</li>
           <li>Independently owned all infrastructure, deployments, monitoring, and incident response for ~6 weeks during a team transition with no other DevOps engineer available</li>
         </ul>
         <div class="exp-tags">
-          <span class="etag">AWS ECS</span><span class="etag">Terraform</span><span class="etag">Docker</span><span class="etag">Jenkins</span><span class="etag">GitHub Actions</span><span class="etag">Prometheus</span><span class="etag">Grafana</span><span class="etag">Lambda</span><span class="etag">Python</span><span class="etag">Linux</span>
+          <span class="etag">AWS ECS</span><span class="etag">Terraform</span><span class="etag">CloudFormation</span><span class="etag">Docker</span><span class="etag">Jenkins</span><span class="etag">GitHub Actions</span><span class="etag">Prometheus</span><span class="etag">Grafana</span><span class="etag">Lambda</span><span class="etag">Python</span><span class="etag">Linux</span>
         </div>
       </div>
     </div>
 
-    <!-- Freelance -->
     <div class="exp-entry reveal">
-      <div class="exp-left">
-        <div class="exp-tag dim">Freelance</div>
-        <div class="exp-date">MAY 2026 &mdash; PRESENT</div>
-        <div class="exp-co">Independent</div>
-        <div class="exp-loc">Remote &middot; GCP &amp; Web Projects</div>
-      </div>
-      <div class="exp-right">
-        <div class="exp-role">Cloud &amp; DevOps<br>Freelance Engineer</div>
-        <div class="exp-subtitle">GCP &middot; CLOUD RUN &middot; DOCKER &middot; NEXT.JS &middot; CMS</div>
-        <div class="exp-summary">Ongoing freelance engagements deploying production applications on GCP and setting up full web infrastructure for clients independently.</div>
-        <ul class="exp-list">
-          <li>Deployed production AI-based application on GCP Cloud Run with Docker; configured Artifact Registry for image management, VPC networking, and IAM roles with least-privilege access</li>
-          <li>Set up Next.js frontend with CMS integration for a client — full infrastructure setup, domain configuration, SSL, and deployment pipeline</li>
-          <li>Delivered both projects independently from initial setup through live production handoff</li>
-        </ul>
-        <div class="exp-tags">
-          <span class="etag">GCP Cloud Run</span><span class="etag">Artifact Registry</span><span class="etag">Docker</span><span class="etag">Next.js</span><span class="etag">CMS</span><span class="etag">VPC</span><span class="etag">IAM</span>
-        </div>
-      </div>
+      <div class="exp-left"><div class="exp-tag dim">Alongside</div><div class="exp-co">Freelance</div></div>
+      <div class="exp-right"><div class="exp-summary">I also take on freelance cloud and DevOps projects alongside my full-time role.</div></div>
     </div>
 
   </div>
@@ -354,22 +349,22 @@ footer{border-top:1px solid var(--border);padding:1.5rem 3rem;display:flex;align
   </div>
   <div class="proj-grid">
 
+    <div class="proj-card reveal" style="background:rgba(0,210,255,.015)">
+      <div class="proj-id">PROJECT_01 / INFRASTRUCTURE AS CODE</div>
+      <div class="proj-type" style="color:var(--amber)">Terraform &middot; AWS &middot; IaC</div>
+      <div class="proj-name">Multi-Tier AWS Infrastructure — Terraform</div>
+      <div class="proj-desc">Multi-AZ AWS environment written as code: public and private subnets, NAT Gateway, Application Load Balancer, and an Auto Scaling Group that scales out on a CloudWatch CPU alarm. Layered security groups (internet → ALB → app → database), encrypted private RDS PostgreSQL with its password in Secrets Manager, least-privilege IAM, and a hardened S3 bucket.</div>
+      <div class="proj-stack"><span class="chip">Terraform</span><span class="chip">VPC</span><span class="chip">ALB</span><span class="chip">Auto Scaling</span><span class="chip">RDS</span><span class="chip">Secrets Manager</span><span class="chip">IAM</span></div>
+      <div class="proj-footer"><a href="https://github.com/Pooja1030/Terraform/tree/main/Project2" target="_blank" rel="noopener" class="proj-link">GitHub &#8594;</a><span class="proj-status">COMPLETE</span></div>
+    </div>
+
     <div class="proj-card reveal">
-      <div class="proj-id">PROJECT_01 / OBSERVABILITY</div>
+      <div class="proj-id">PROJECT_02 / OBSERVABILITY</div>
       <div class="proj-type">Monitoring Stack</div>
       <div class="proj-name">DevOps Observability Platform</div>
       <div class="proj-desc">6-service Docker Compose monitoring stack — Prometheus with custom scrape jobs and alerting rules, Grafana with provisioned dashboards, Blackbox Exporter for HTTP probing, cAdvisor for container metrics, Node Exporter for system metrics. All config-mounted with named volumes and restart policies.</div>
       <div class="proj-stack"><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">Alertmanager</span><span class="chip">cAdvisor</span><span class="chip">Blackbox Exporter</span><span class="chip">Jenkins</span><span class="chip">Docker Compose</span></div>
       <div class="proj-footer"><a href="https://github.com/Pooja1030" target="_blank" rel="noopener" class="proj-link">GitHub &#8594;</a><span class="proj-status">COMPLETE</span></div>
-    </div>
-
-    <div class="proj-card reveal">
-      <div class="proj-id">PROJECT_02 / CI/CD AUTOMATION</div>
-      <div class="proj-type">Containerised App Pipeline</div>
-      <div class="proj-name">MERN E-Commerce — CI/CD Pipeline</div>
-      <div class="proj-desc">5-service Docker Compose stack (React, Node.js, MongoDB, Nginx, admin panel). Jenkins declarative pipeline with build, redeploy, and health verification stages — triggered via GitHub webhook. Versioned images on Docker Hub. Terraform for environment provisioning. Prometheus + Grafana for monitoring.</div>
-      <div class="proj-stack"><span class="chip">Jenkins</span><span class="chip">Docker Hub</span><span class="chip">Webhooks</span><span class="chip">Nginx</span><span class="chip">Terraform</span><span class="chip">Prometheus</span><span class="chip">Docker Compose</span></div>
-      <div class="proj-footer"><a href="https://github.com/Pooja1030/Eccomerce-App" target="_blank" rel="noopener" class="proj-link">GitHub &#8594;</a><span class="proj-status">COMPLETE</span></div>
     </div>
 
     <div class="proj-card reveal">
@@ -388,24 +383,6 @@ footer{border-top:1px solid var(--border);padding:1.5rem 3rem;display:flex;align
       <div class="proj-desc">Production deployment of an AI-based application on GCP for a freelance client. Containerised with Docker, deployed to Cloud Run, images versioned via Artifact Registry. VPC networking, IAM service accounts with least-privilege roles, environment secrets management. Delivered from zero GCP setup to live production independently.</div>
       <div class="proj-stack"><span class="chip">GCP Cloud Run</span><span class="chip">Artifact Registry</span><span class="chip">Docker</span><span class="chip">VPC</span><span class="chip">IAM</span><span class="chip">Cloud Storage</span></div>
       <div class="proj-footer"><span style="font-size:10px;color:var(--cyan2);letter-spacing:.1em">FREELANCE &middot; CLIENT PROJECT</span><span class="proj-status">DEPLOYED</span></div>
-    </div>
-
-    <div class="proj-card reveal" style="background:rgba(0,210,255,.015)">
-      <div class="proj-id">PROJECT_05 / IN PROGRESS</div>
-      <div class="proj-type" style="color:var(--amber)">Terraform &middot; AWS &middot; IaC</div>
-      <div class="proj-name">AWS Infrastructure — Terraform Modules</div>
-      <div class="proj-desc">AWS infrastructure provisioned entirely with Terraform — VPC, security groups, ECS task definitions, IAM roles, and ALB. Reusable module structure, S3 remote state with DynamoDB locking, environment-specific workspaces. Reflects real IaC patterns used at work, built into a clean public reference.</div>
-      <div class="proj-stack"><span class="chip">Terraform</span><span class="chip">AWS VPC</span><span class="chip">ECS</span><span class="chip">IAM</span><span class="chip">S3 State</span><span class="chip">DynamoDB Lock</span></div>
-      <div class="proj-footer"><span style="font-size:10px;color:var(--amber);letter-spacing:.1em">IN PROGRESS</span><span class="proj-status" style="background:rgba(255,183,3,.07);border-color:rgba(255,183,3,.2);color:var(--amber)">BUILDING</span></div>
-    </div>
-
-    <div class="proj-card reveal" style="background:rgba(168,85,247,.015)">
-      <div class="proj-id">PROJECT_06 / FREELANCE</div>
-      <div class="proj-type" style="color:var(--purple)">Next.js &middot; CMS &middot; Infrastructure</div>
-      <div class="proj-name">Next.js + CMS — Full Web Setup</div>
-      <div class="proj-desc">Complete web infrastructure setup for a freelance client — Next.js frontend integrated with CMS, domain configuration, SSL certificate setup, and deployment pipeline. Delivered production-ready setup independently from initial configuration through live handoff.</div>
-      <div class="proj-stack"><span class="chip">Next.js</span><span class="chip">CMS</span><span class="chip">SSL/TLS</span><span class="chip">DNS</span><span class="chip">GCP</span></div>
-      <div class="proj-footer"><span style="font-size:10px;color:var(--purple);letter-spacing:.1em">FREELANCE &middot; CLIENT PROJECT</span><span class="proj-status" style="background:rgba(168,85,247,.08);border-color:rgba(168,85,247,.2);color:var(--purple)">DEPLOYED</span></div>
     </div>
 
   </div>
@@ -483,7 +460,7 @@ function animCount(id,target,suffix,duration,dec){
   const el=document.getElementById(id),s=performance.now();
   (function tick(now){const p=Math.min((now-s)/duration,1),e=1-Math.pow(1-p,3),v=e*target;el.textContent=(dec?v.toFixed(1):Math.round(v))+(suffix||'');if(p<1)requestAnimationFrame(tick)})(s);
 }
-setTimeout(()=>{animCount('cnt-apps',10,'+',1200);animCount('cnt-uptime',99.9,'%',1500,true);animCount('cnt-aws',12,'+',1000)},1900);
+setTimeout(()=>{animCount('cnt-apps',10,'+',1200);animCount('cnt-uptime',68,'%',1500);animCount('cnt-aws',12,'+',1000)},600);
 const lines=[
   {p:'$',c:'aws ecs list-services --cluster prod-cluster',d:2000},
   {hi:'arn:aws:ecs:ap-south-1:...:service/client-app-prod',d:2260},
